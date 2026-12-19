@@ -1,0 +1,35 @@
+pipeline_id: hormuz_s01_wave_demo
+project_id: hormuz_pilot
+description: Wave 1 runs S01 script + episode thumbnail in parallel; Wave 2 hands S01 script automatically to the Python animation engineer.
+
+tasks:
+  - task_id: t_script_s01
+    agent_id: agent4_scriptwriter
+    title: Write S01 Full Narration Script (~150s)
+    scene_id: S01
+    depends_on: []
+    max_auto_revisions: 1
+    goal: |
+      Write the complete word-for-word spoken documentary narration for scene S01 based on the approved outline and locked project decisions.
+      CRITICAL: Aim for roughly 330-370 ACTUAL spoken words (~150 seconds at 145 wpm, excluding bracketed cues or parentheticals).
+      Avoid vague unverified phrases like 'in recent months'; flag every concrete statistic or date claim in fact_check_flags.
+
+  - task_id: t_thumb_global
+    agent_id: agent1_thumbnail
+    title: Design Episode Thumbnail (Strait of Hormuz)
+    scene_id: GLOBAL
+    depends_on: []
+    max_auto_revisions: 1
+    goal: |
+      Design a high-CTR 1280x720 px dark-navy geopolitical thumbnail concept for 'Why Pipelines Can't Save the World When the Strait of Hormuz Closes'.
+      Spotlight the Strait of Hormuz only, keep text overlay to 2-3 punchy words that do not repeat the title, keep all text/icons out of the bottom-right corner (YouTube duration badge), and use realistic pixel dimensions (no mm, em, % height, or 1:X map ratios).
+
+  - task_id: t_anim_s01
+    agent_id: agent3_storyboard
+    title: Plan S01 Python Map Animation from Script
+    scene_id: S01
+    depends_on: [t_script_s01]
+    max_auto_revisions: 1
+    goal: |
+      Using the handed-off S01 narration script and visual cues from agent4_scriptwriter, design the opening 1920x1080 animation plan for scene S01 using ONLY free tools (Python, GeoPandas, Matplotlib, or Manim CE).
+      Provide a concise, syntactically valid Python starter_code snippet (under 40 lines) and beginner-friendly build steps aligned directly to S01's beats.

@@ -1,0 +1,46 @@
+pipeline_id: hormuz_s02_s03_batch
+project_id: hormuz_pilot
+description: Bounded 2-scene batch — Wave 1 drafts S02 & S03 scripts; Wave 2 hands both off to Python animation planning.
+
+tasks:
+  - task_id: t_script_s02
+    agent_id: agent4_scriptwriter
+    title: Write S02 Narration Script (Maritime vs Pipelines)
+    scene_id: S02
+    depends_on: []
+    max_auto_revisions: 1
+    goal: |
+      Write the word-for-word spoken documentary narration for scene S02 using the approved outline and locked project memory.
+      Aim for roughly 400-460 ACTUAL spoken words (~180 seconds at 145 wpm, excluding [bracketed] or (parenthetical) cues).
+      CRITICAL FACT-CHECK RULE: Flag all exact regional pipeline capacity numbers (e.g., Saudi East-West Petroline, UAE Habshan-Fujairah) and daily Hormuz tanker throughput in fact_check_flags rather than asserting unverified totals as fact.
+
+  - task_id: t_script_s03
+    agent_id: agent4_scriptwriter
+    title: Write S03 Narration Script (Geopolitical Barriers)
+    scene_id: S03
+    depends_on: []
+    max_auto_revisions: 1
+    goal: |
+      Write the word-for-word spoken documentary narration for scene S03 using the approved outline and locked project memory.
+      Aim for roughly 330-370 ACTUAL spoken words (~150 seconds at 145 wpm, excluding [bracketed] or (parenthetical) cues).
+      CRITICAL FACT-CHECK RULE: Flag the exact dates and targets of past Saudi pipeline/facility sabotage strikes (do not assume 2022 without flagging 2019 vs 2022 verification) and any stalled pipeline proposals in fact_check_flags.
+
+  - task_id: t_anim_s02
+    agent_id: agent3_storyboard
+    title: Plan S02 Capacity Comparison Chart Animation
+    scene_id: S02
+    depends_on: [t_script_s02]
+    max_auto_revisions: 1
+    goal: |
+      Using the handed-off S02 script and visual cues from agent4_scriptwriter, design a 1920x1080 animation plan using free tools only (Python, GeoPandas, Matplotlib, or Manim CE) contrasting maritime Hormuz throughput vs overland pipeline capacity.
+      Provide clean, syntactically valid Python starter_code (under 45 lines) with placeholder constants marked # TODO: VERIFY EIA DATA.
+
+  - task_id: t_anim_s03
+    agent_id: agent3_storyboard
+    title: Plan S03 Corridors & Disputed Borders Map
+    scene_id: S03
+    depends_on: [t_script_s03]
+    max_auto_revisions: 1
+    goal: |
+      Using the handed-off S03 script and visual cues from agent4_scriptwriter, design a 1920x1080 dark-navy (#0A1628) map animation plan using free tools only (Python, GeoPandas, Matplotlib, or Manim CE) illustrating overland corridor obstacles.
+      Provide clean, syntactically valid Python starter_code (under 45 lines).

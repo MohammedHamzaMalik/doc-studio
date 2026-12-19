@@ -1,0 +1,27 @@
+# Secrets & local env — NEVER commit
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python / uv environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Local databases, checkpoints & vector stores
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite*
+
+# Generated episode drafts, bundles & exports
+projects/
+
+# OS & editor files
+.DS_Store
+.vscode/
+*.command

@@ -1,0 +1,54 @@
+# Pluggable LLM routing profiles.
+# Models are tried top-to-bottom. On 503/429/timeout/invalid JSON, the router moves down.
+# Valid effort values: "low", "medium", "high" (mapped cleanly per provider).
+
+profiles:
+  quality:
+    - provider: groq
+      model: openai/gpt-oss-120b
+      effort: low
+    - provider: gemini
+      model: gemini-3.5-flash-lite
+      effort: low
+    - provider: gemini
+      model: gemini-4-hydrogen
+      effort: low
+    - provider: groq
+      model: openai/gpt-oss-20b
+      effort: low
+    - provider: ollama
+      model: gpt-oss:20b
+      effort: medium
+
+  fast:
+    - provider: groq
+      model: openai/gpt-oss-20b
+      effort: low
+    - provider: gemini
+      model: gemini-3.5-flash-lite
+      effort: low
+    - provider: gemini
+      model: gemini-4-hydrogen
+      effort: low
+    - provider: ollama
+      model: gpt-oss:20b
+      effort: low
+
+  coding:
+    - provider: groq
+      model: openai/gpt-oss-120b
+      effort: medium
+    - provider: gemini
+      model: gemini-4-hydrogen
+      effort: medium
+    - provider: ollama
+      model: qwen2.5-coder:7b
+      effort: low
+    - provider: ollama
+      model: gpt-oss:20b
+      effort: medium
+
+  local_only:
+    - provider: ollama
+      model: gpt-oss:20b
+      effort: low
